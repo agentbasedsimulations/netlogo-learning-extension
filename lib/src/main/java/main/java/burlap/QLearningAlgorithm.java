@@ -128,6 +128,32 @@ public class QLearningAlgorithm implements DomainGenerator {
         env.resetEnvironment(); 
         
     }
+    
+ // Função Act adicionada por Bernardo Santos
+    public void act(Context context) throws ExtensionException {
+        AgentLearning agent = Session.getInstance().getAgent(context.getAgent());
+
+        State state;
+        try {
+            state = new AgentState(context);
+        } catch (AgentException e) {
+            throw new ExtensionException(e.getMessage());
+        }
+
+        QValue best = null;
+        for (QValue q : agentLearning.qValues(state)) {
+            if (best == null || q.q > best.q) {
+                best = q;
+            }
+        }
+
+        for (AnonymousCommand action : agent.actions) {
+            if (action.toString().equals(best.a.actionName())) {
+                action.perform(context, new Object[0]);
+                return;
+            }
+        }
+    }
    
     @Override
     public Domain generateDomain() {

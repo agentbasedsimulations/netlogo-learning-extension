@@ -5,6 +5,7 @@ import org.nlogo.api.PrimitiveManager;
 
 import main.java.exportfile.ExportFileCommand;
 import main.java.importfile.ImportFileCommand;
+import main.java.primitives.go.ActCommand;
 import main.java.primitives.go.DecayEpsilonCommand;
 import main.java.primitives.go.GetEpisodeCommand;
 import main.java.primitives.go.GetQTableCommand;
@@ -50,6 +51,7 @@ public class ExtensionCommands extends DefaultClassManager {
         
         //COMANDOS GO
         primitiveManager.addPrimitive("learning", new LearningCommand()); // TODO debug=true
+        primitiveManager.addPrimitive("act", new ActCommand());
         primitiveManager.addPrimitive("decay-epsilon", new DecayEpsilonCommand());
         primitiveManager.addPrimitive("get-episode", new GetEpisodeCommand());
         primitiveManager.addPrimitive("get-qtable", new GetQTableCommand()); // TODO
