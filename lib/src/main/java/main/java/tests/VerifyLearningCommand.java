@@ -78,7 +78,6 @@ public class VerifyLearningCommand implements Reporter{
 			State elemento 		= itr.next();
 			boolean wasFound 	= false;
 			
-			sb.append(elemento.variableKeys().toString());
 			String nome_var1 = elemento.variableKeys().get(0).toString();
 			String nome_var2 = elemento.variableKeys().get(1).toString();
 			
