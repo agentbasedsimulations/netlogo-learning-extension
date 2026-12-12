@@ -41,7 +41,8 @@ public class VerifyLearningCommand implements Reporter {
 		StringBuilder sb 			= new StringBuilder();
 		QLearningAlgorithm learning = QLearningAlgorithm.getInstance(args, context);
 		// verificar o algoritmo do agente, a fazer
-		// AgentLearning agent = Session.getInstance().getAgent(context.getAgent());
+		AgentLearning agent = Session.getInstance().getAgent(context.getAgent());
+		List<String> stateVariables = agent.stateDef.getVars();
 		// tabelas q
 		Map<State, List<QValue>> qtable = learning.getState();
 		Map<List<Integer>, String> map 	= readFile(src);
@@ -59,12 +60,12 @@ public class VerifyLearningCommand implements Reporter {
 
 			}
 		}
-		sb.append(verifyStates(qtable, map));
+		sb.append(verifyStates(qtable, map, stateVariables));
 		return sb.toString();
 
 	}
 
-	private StringBuilder verifyStates(Map<State, List<QValue>> qtable, Map<List<Integer>, String> map) throws ExtensionException {
+	private StringBuilder verifyStates(Map<State, List<QValue>> qtable, Map<List<Integer>, String> map, List<String> stateVariables) throws ExtensionException {
 		Set<State> estado 			= qtable.keySet();
 		Set<List<Integer>> chaves 	= map.keySet();
 		boolean isEqual 			= true;
@@ -72,7 +73,6 @@ public class VerifyLearningCommand implements Reporter {
 
 		Iterator<State> itr 				= estado.iterator();
 		Iterator<List<Integer>> itr_chave 	= chaves.iterator();
-		List<Object> stateVariables 		= getStateVariables(estado);
 		
 		while(itr.hasNext()) { 
 		  State elemento 	= itr.next(); 
